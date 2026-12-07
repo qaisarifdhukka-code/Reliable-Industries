@@ -226,7 +226,7 @@ const MANUAL_CODE_BY_ID: Record<number, string> = {
   5: 'RM90',
   6: 'RS20W',
   7: 'RMB1',
-  8: 'RMB2',
+  8: 'RM20-CG',
   9: 'RTS2',
   11: 'RSO / RSV',
   12: 'RS18 / RS18W',
@@ -238,6 +238,9 @@ const MANUAL_CODE_BY_ID: Record<number, string> = {
   39: 'RS18B / RS18WB',
   40: 'RSSO / RSSV',
   41: 'RSGO / RSGV',
+  47: 'RMB2',
+  48: 'RB1-CG',
+  49: 'RTS2-CG',
 };
 
 export function getProductEngineeringCode(prod: CatalogProduct): string | null {
