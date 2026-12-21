@@ -128,11 +128,11 @@ export default function CertificatesCarousel({
                   className="relative flex h-full w-full flex-col overflow-hidden bg-[#f8fafc]"
                   title={`Open ${cert.title}`}
                 >
-                  <iframe
-                    src={`${cert.pdfUrl}#toolbar=0&navpanes=0&scrollbar=0&view=Fit`}
-                    title={cert.title}
-                    className="pointer-events-none h-full w-full border-0"
+                  <img
+                    src={cert.pdfUrl.replace('.pdf', '-1.png')}
+                    alt={cert.title}
                     loading="lazy"
+                    className="h-full w-full bg-white object-contain"
                   />
                 </a>
               ) : (
