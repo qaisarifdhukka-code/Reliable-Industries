@@ -189,7 +189,7 @@ export default function HeroCarousel({ slides }: HeroCarouselProps) {
         type="button"
         onClick={() => moveSlide(-1)}
         aria-label="Previous slide"
-        className="absolute bottom-[14px] left-[16px] z-10 flex h-[36px] w-[36px] cursor-pointer items-center justify-center rounded-full bg-white/75 text-[#003B6D] shadow-[0_2px_10px_rgba(0,0,0,0.1)] transition-colors duration-300 hover:bg-white min-[769px]:top-1/2 min-[769px]:bottom-auto min-[769px]:left-[20px] min-[769px]:h-[40px] min-[769px]:w-[40px] min-[769px]:-translate-y-1/2 min-[769px]:bg-white/70"
+        className="absolute top-1/2 left-[10px] z-10 flex h-[36px] w-[36px] -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/75 text-[#003B6D] shadow-[0_2px_10px_rgba(0,0,0,0.1)] transition-colors duration-300 hover:bg-white min-[769px]:left-[20px] min-[769px]:h-[40px] min-[769px]:w-[40px] min-[769px]:bg-white/70"
       >
         <ChevronLeft size={20} strokeWidth={2} aria-hidden="true" />
       </button>
@@ -198,7 +198,7 @@ export default function HeroCarousel({ slides }: HeroCarouselProps) {
         type="button"
         onClick={() => moveSlide(1)}
         aria-label="Next slide"
-        className="absolute right-[16px] bottom-[14px] z-10 flex h-[36px] w-[36px] cursor-pointer items-center justify-center rounded-full bg-white/75 text-[#003B6D] shadow-[0_2px_10px_rgba(0,0,0,0.1)] transition-colors duration-300 hover:bg-white min-[769px]:top-1/2 min-[769px]:right-[20px] min-[769px]:bottom-auto min-[769px]:h-[40px] min-[769px]:w-[40px] min-[769px]:-translate-y-1/2 min-[769px]:bg-white/70"
+        className="absolute top-1/2 right-[10px] z-10 flex h-[36px] w-[36px] -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/75 text-[#003B6D] shadow-[0_2px_10px_rgba(0,0,0,0.1)] transition-colors duration-300 hover:bg-white min-[769px]:right-[20px] min-[769px]:h-[40px] min-[769px]:w-[40px] min-[769px]:bg-white/70"
       >
         <ChevronRight size={20} strokeWidth={2} aria-hidden="true" />
       </button>

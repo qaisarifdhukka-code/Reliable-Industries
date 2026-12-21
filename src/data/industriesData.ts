@@ -14,6 +14,7 @@ import industryFoodBeverageImg from '@/assets/images/industry_food_beverage.jpg'
 import industryWaterSystemsImg from '@/assets/images/industry_water_systems.jpg';
 import industryRefrigerationImg from '@/assets/images/industry_refrigeration.jpg';
 import industryOilGasImg from '@/assets/images/industry_oil_gas.jpg';
+import industryTextileImg from '@/assets/images/industry_textile.jpg';
 
 export interface RecommendedProductRef {
   name: string;
@@ -71,6 +72,7 @@ const IMAGE_BY_SLUG: Record<string, ImageMetadata> = {
   'food-beverage': industryFoodBeverageImg,
   'water-systems': industryWaterSystemsImg,
   'refrigeration-compressors': industryRefrigerationImg,
+  'textile': industryTextileImg,
 };
 
 export const INDUSTRIES_LIST: IndustryWithAsset[] = (

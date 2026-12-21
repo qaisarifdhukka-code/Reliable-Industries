@@ -9,6 +9,7 @@ import energyImg from '@/assets/images/industry_energy_1790083113983.jpg';
 import industrialNewImg from '@/assets/images/industry_water_systems.jpg';
 import cadImg from '@/assets/images/industry_refrigeration.jpg';
 import rotaryHeroImg from '@/assets/images/industry_food_beverage.jpg';
+import textileImg from '@/assets/images/industry_textile.jpg';
 
 const [
   optIndustrial,
@@ -19,6 +20,7 @@ const [
   optIndustrialNew,
   optCad,
   optRotaryHero,
+  optTextile,
 ] = await Promise.all([
   getImage({ src: industrialImg, format: 'webp', quality: 85 }),
   getImage({ src: chemicalImg, format: 'webp', quality: 85 }),
@@ -28,6 +30,7 @@ const [
   getImage({ src: industrialNewImg, format: 'webp', quality: 85 }),
   getImage({ src: cadImg, format: 'webp', quality: 85 }),
   getImage({ src: rotaryHeroImg, format: 'webp', quality: 85 }),
+  getImage({ src: textileImg, format: 'webp', quality: 85 }),
 ]);
 
 const industriesData: IndustryItem[] = [
@@ -77,14 +80,14 @@ const industriesData: IndustryItem[] = [
     id: 'food-and-beverage',
     title: 'Food & Beverage Industry',
     desc: 'Food & Beverage industries focus on environmental pollution control, public health, and cleanliness. Reliable Industries provides food grade approved seals to fulfill their commitment.',
-    imageSrc: optPharma.src,
+    imageSrc: optRotaryHero.src,
     href: '/industries/food-and-beverage',
   },
   {
     id: 'water-systems',
     title: 'Water Systems',
     desc: 'Since the early introduction of elastomer bellow mechanical seals, Reliable has designed & developed mechanical seals for residential, commercial, industrial, and agricultural water pumps to handle higher pressures, corrosion, and abrasion.',
-    imageSrc: optIndustrial.src,
+    imageSrc: optIndustrialNew.src,
     href: '/industries/water-systems',
   },
   {
@@ -98,7 +101,7 @@ const industriesData: IndustryItem[] = [
     id: 'textile',
     title: 'Textile Industry',
     desc: 'This industry focuses on environmental pollution control, cleanliness & public health. Reliable Industries has designed & developed effective sealing systems to prove excellent performance.',
-    imageSrc: optRotaryHero.src,
+    imageSrc: optTextile.src,
     href: '/industries/textile',
   },
 ];
