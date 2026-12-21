@@ -129,7 +129,7 @@ export default function CertificatesCarousel({
                   title={`Open ${cert.title}`}
                 >
                   <iframe
-                    src={`${cert.pdfUrl}#toolbar=0&navpanes=0&scrollbar=0&view=FitH`}
+                    src={`${cert.pdfUrl}#toolbar=0&navpanes=0&scrollbar=0&view=Fit`}
                     title={cert.title}
                     className="pointer-events-none h-full w-full border-0"
                     loading="lazy"
