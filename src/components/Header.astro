@@ -89,8 +89,11 @@ if (pathname.startsWith('/industries')) {
           </span>
         </div>
         <span class="mt-[3px] block border-t border-[#003B6D] pt-[3px] text-left font-serif text-[0.58rem] font-bold leading-[1.2] text-[#003B6D] max-[880px]:text-[0.44rem] max-[480px]:text-[0.43rem]">
-          <span class="block whitespace-nowrap">{SITE_CONFIG.mfgSubline1}</span>
-          <span class="block whitespace-nowrap">{SITE_CONFIG.mfgSubline2}</span>
+          <span class="hidden min-[769px]:block whitespace-nowrap">{SITE_CONFIG.mfgSubline1}</span>
+          <span class="hidden min-[769px]:block whitespace-nowrap">{SITE_CONFIG.mfgSubline2}</span>
+          <span class="block whitespace-nowrap font-sans text-[0.52rem] font-bold italic tracking-[0.8px] uppercase min-[769px]:hidden">
+            PIONEER IN SEALING
+          </span>
         </span>
       </div>
       <AccreditationBadges class="border-l border-[#e2e8f0] pl-[0.35rem] min-[900px]:pl-[1rem]" />
