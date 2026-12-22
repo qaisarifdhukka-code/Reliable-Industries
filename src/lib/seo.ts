@@ -4,6 +4,10 @@ export interface PageSeoOverride {
   slug: string;
   metaTitle?: string;
   metaDescription?: string;
+  keywords?: string;
+  canonicalUrl?: string;
+  ogTitle?: string;
+  ogDescription?: string;
   ogImageUrl?: string;
   noIndex?: boolean;
 }
