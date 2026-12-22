@@ -1,5 +1,6 @@
 ---
 import { ChevronRight } from '@lucide/astro';
+import { getPageContent } from '@/lib/content';
 
 export interface BreadcrumbItem {
   label: string;
@@ -16,11 +17,15 @@ export interface Props {
 
 const {
   kicker,
-  title,
-  subtitle,
+  title: defaultTitle,
+  subtitle: defaultSubtitle,
   breadcrumbs = [],
   align = 'left',
 } = Astro.props;
+
+const cmsContent = await getPageContent(Astro.url.pathname);
+const title = cmsContent?.heroTitle?.trim() || defaultTitle;
+const subtitle = cmsContent?.heroSubtitle?.trim() || defaultSubtitle;
 ---
 
 <section class="border-b-4 border-[#009FE3] bg-[#003B6D] py-[2.5rem] text-white min-[769px]:py-[3.5rem]">
