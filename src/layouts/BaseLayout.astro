@@ -6,16 +6,27 @@ import '@fontsource/inter/800.css';
 import '@/styles/global.css';
 import FloatingActions from '@/components/FloatingActions.astro';
 import SeoHead, { type Props as SeoProps } from '@/components/seo/SeoHead.astro';
+import { getPageSeo } from '@/lib/seo';
 
 export interface Props extends SeoProps {}
 
 const seoProps = Astro.props;
+const resolvedSeo = await getPageSeo(Astro.url.pathname, {
+  title: seoProps.title,
+  description: seoProps.description,
+});
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <SeoHead {...seoProps} />
+    <SeoHead
+      {...seoProps}
+      title={resolvedSeo.title}
+      description={resolvedSeo.description}
+      ogImage={resolvedSeo.ogImageUrl ?? seoProps.ogImage}
+      noIndex={resolvedSeo.noIndex ?? seoProps.noIndex}
+    />
     <slot name="head" />
   </head>
   <body>
