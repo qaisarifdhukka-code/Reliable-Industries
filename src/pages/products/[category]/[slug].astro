@@ -55,12 +55,38 @@ const activeSubGroup = SUBCATEGORY_GROUPS.find(
 const sidebarTitle = activeSubGroup?.title ?? product.category;
 const relatedProducts = getRelatedProducts(product);
 const specEntries = normalizeSpecEntries(product.specs);
+const engineeringCode = getProductEngineeringCode(product);
+const primaryImageUrl = gallerySlides[0]?.src
+  ? new URL(gallerySlides[0].src, Astro.site ?? Astro.url.origin).toString()
+  : undefined;
+
+const productJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: product.name,
+  ...(engineeringCode ? { sku: engineeringCode, mpn: engineeringCode } : {}),
+  category: product.category,
+  description: product.description,
+  ...(primaryImageUrl ? { image: primaryImageUrl } : {}),
+  url: Astro.url.href,
+  brand: {
+    '@type': 'Brand',
+    name: SITE_CONFIG.brandName,
+  },
+  manufacturer: {
+    '@type': 'Organization',
+    name: SITE_CONFIG.brandName,
+  },
+};
 ---
 
 <BaseLayout
   title={`${product.name} | ${SITE_CONFIG.brandName}`}
   description={product.description}
 >
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(productJsonLd)} />
+  </Fragment>
   <UtilityBar />
   <Header />
   <main id="main-content">
