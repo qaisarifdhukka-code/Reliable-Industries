@@ -66,7 +66,7 @@ export const SITE_CONFIG: SiteConfig = {
       privacy: 'privacy@reliableseal.com',
       contracts: 'contracts@reliableseal.com',
     },
-    phones: ['+91- 78880 65557', '+91- 78880 65558', '+91- 78880 65559'],
+    phones: ['+91- 78880 65557', '+91- 78880 65558', '+91- 78880 65559', '+91- 93222 75361'],
     whatsappUrl:
       'https://wa.me/917888065557?text=Hello%20Reliable%20Industries%2C%20I%20have%20an%20inquiry',
     hours: 'Monday - Saturday: 9:00 AM - 7:00 PM IST',
