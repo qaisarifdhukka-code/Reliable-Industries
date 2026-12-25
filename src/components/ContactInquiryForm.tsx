@@ -194,12 +194,13 @@ export default function ContactInquiryForm({
               htmlFor="phone"
               className="mb-[0.35rem] block text-[0.84rem] font-semibold text-[#003B6D]"
             >
-              Phone Number
+              Phone Number *
             </label>
             <input
               type="tel"
               id="phone"
               name="phone"
+              required
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="+91 78880 00000"
