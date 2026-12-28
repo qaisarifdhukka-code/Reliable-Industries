@@ -23,6 +23,7 @@ export async function getStaticPaths() {
         heroTitle,
         heroSubtitle,
         linkedCategory,
+        "selectedSlugs": selectedProducts[]->slug.current,
         longSeoContent,
         metaTitle,
         metaDescription
@@ -38,14 +39,20 @@ export async function getStaticPaths() {
 }
 
 const { page } = Astro.props;
+const selectedSlugs: string[] = Array.isArray(page.selectedSlugs)
+  ? page.selectedSlugs.filter(Boolean)
+  : [];
 const catFilter = (page.linkedCategory ?? '').trim().toLowerCase();
-const matchedProducts = catFilter && catFilter !== 'all'
-  ? CATALOG_PRODUCTS.filter(
-      (p) =>
-        p.category.toLowerCase().includes(catFilter) ||
-        p.categorySlug.toLowerCase().includes(catFilter)
-    )
-  : CATALOG_PRODUCTS.slice(0, 12);
+const matchedProducts =
+  selectedSlugs.length > 0
+    ? CATALOG_PRODUCTS.filter((p) => selectedSlugs.includes(p.slug))
+    : catFilter && catFilter !== 'all'
+      ? CATALOG_PRODUCTS.filter(
+          (p) =>
+            p.category.toLowerCase().includes(catFilter) ||
+            p.categorySlug.toLowerCase().includes(catFilter)
+        )
+      : CATALOG_PRODUCTS.slice(0, 12);
 ---
 
 <BaseLayout
