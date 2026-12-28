@@ -8,6 +8,7 @@ import Footer from '@/components/Footer.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import ProductGallery, { type ProductGallerySlide } from '@/components/ProductGallery';
 import { SITE_CONFIG } from '@/config/site';
+import { sanityClient } from '@/lib/sanity';
 import {
   CATALOG_PRODUCTS,
   getGalleryImageMetas,
@@ -56,6 +57,25 @@ const sidebarTitle = activeSubGroup?.title ?? product.category;
 const relatedProducts = getRelatedProducts(product);
 const specEntries = normalizeSpecEntries(product.specs);
 const engineeringCode = getProductEngineeringCode(product);
+
+let cmsProductExtra: { materialOfConstruction?: string; application?: string } | null = null;
+if (sanityClient) {
+  try {
+    cmsProductExtra = await sanityClient.fetch(
+      `*[_type == "productItem" && slug.current == $slug][0]{ materialOfConstruction, application }`,
+      { slug: product.slug }
+    );
+  } catch {
+    cmsProductExtra = null;
+  }
+}
+
+const materialOfConstruction =
+  cmsProductExtra?.materialOfConstruction?.trim() ||
+  'Seal Ring Face: Carbon, Silicon Carbide, Tungsten Carbide\nMating Ring Face: Silicon Carbide, Tungsten Carbide, Ceramic\nSecondary Seals: Viton / PTFE / Graphite\nMetal Parts: SS 304 / SS 316';
+const applicationText =
+  cmsProductExtra?.application?.trim() ||
+  `Engineered for ${product.category.toLowerCase()} applications across chemical, petrochemical, pharmaceutical, refinery, and industrial process equipment.`;
 const primaryImageUrl = gallerySlides[0]?.src
   ? new URL(gallerySlides[0].src, Astro.site ?? Astro.url.origin).toString()
   : undefined;
@@ -242,6 +262,26 @@ const productJsonLd = {
                   }
                 </dl>
               </div>
+            </div>
+          </div>
+
+          <!-- Material of Construction & Application -->
+          <div class="mt-[2rem] grid grid-cols-1 gap-[2rem] min-[769px]:grid-cols-2">
+            <div class="rounded-[2px] border border-[#e2e8f0] bg-[#F4F6F8] p-[1.25rem]">
+              <h3 class="mb-[0.75rem] text-[1.1rem] font-bold text-[#003B6D]">
+                Material of Construction
+              </h3>
+              <p class="whitespace-pre-line text-[0.9rem] leading-[1.65] text-[#334155]">
+                {materialOfConstruction}
+              </p>
+            </div>
+            <div class="rounded-[2px] border border-[#e2e8f0] bg-[#F4F6F8] p-[1.25rem]">
+              <h3 class="mb-[0.75rem] text-[1.1rem] font-bold text-[#003B6D]">
+                Application
+              </h3>
+              <p class="whitespace-pre-line text-[0.9rem] leading-[1.65] text-[#334155]">
+                {applicationText}
+              </p>
             </div>
           </div>
 

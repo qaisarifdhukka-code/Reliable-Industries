@@ -1,0 +1,71 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import UtilityBar from '@/components/UtilityBar.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import { SITE_CONFIG } from '@/config/site';
+import { sanityClient } from '@/lib/sanity';
+
+export async function getStaticPaths() {
+  if (!sanityClient) return [];
+  try {
+    const posts = await sanityClient.fetch<any[]>(
+      `*[_type == "blogPost" && defined(slug.current)]{
+        title,
+        "slug": slug.current,
+        excerpt,
+        publishedAt,
+        body,
+        metaTitle,
+        metaDescription,
+        "coverImageUrl": coverImage.asset->url
+      }`
+    );
+    return (posts ?? []).map((post) => ({
+      params: { slug: post.slug },
+      props: { post },
+    }));
+  } catch {
+    return [];
+  }
+}
+
+const { post } = Astro.props;
+---
+
+<BaseLayout
+  title={post.metaTitle || `${post.title} | ${SITE_CONFIG.brandName}`}
+  description={post.metaDescription || post.excerpt || post.title}
+>
+  <UtilityBar />
+  <Header />
+  <main id="main-content">
+    <PageHeader
+      kicker="TECHNICAL ARTICLE"
+      title={post.title}
+      subtitle={post.excerpt}
+      breadcrumbs={[
+        { label: 'Home', href: '/' },
+        { label: 'Blog', href: '/blog' },
+        { label: post.title },
+      ]}
+    />
+
+    <article class="bg-white py-[3.5rem] min-[769px]:py-[5rem]">
+      <div class="site-container max-w-[820px]">
+        {post.coverImageUrl && (
+          <img
+            src={post.coverImageUrl}
+            alt={post.title}
+            class="mb-[2rem] w-full rounded-[2px] object-cover"
+          />
+        )}
+        <div class="whitespace-pre-line text-[1rem] leading-[1.8] text-[#334155]">
+          {post.body}
+        </div>
+      </div>
+    </article>
+  </main>
+  <Footer />
+</BaseLayout>
