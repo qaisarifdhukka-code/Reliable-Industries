@@ -30,6 +30,7 @@ export interface SiteConfig {
       contracts: string;
     };
     phones: string[];
+    gmbUrl?: string;
     whatsappUrl: string;
     hours: string;
     emergencyLineLabel: string;

@@ -10,6 +10,8 @@ export interface PageSeoOverride {
   ogDescription?: string;
   ogImageUrl?: string;
   noIndex?: boolean;
+  noFollow?: boolean;
+  schemaType?: string;
 }
 
 let cachedSeoMap: Map<string, PageSeoOverride> | null = null;
@@ -29,7 +31,9 @@ async function loadAllPageSeo(): Promise<Map<string, PageSeoOverride>> {
         metaTitle,
         metaDescription,
         "ogImageUrl": ogImage.asset->url,
-        noIndex
+        noIndex,
+        noFollow,
+        schemaType
       }`
     );
     for (const row of rows ?? []) {
@@ -53,6 +57,8 @@ export async function getPageSeo(
   description: string;
   ogImageUrl?: string;
   noIndex?: boolean;
+  noFollow?: boolean;
+  schemaType?: string;
 }> {
   const map = await loadAllPageSeo();
   const normalized = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');

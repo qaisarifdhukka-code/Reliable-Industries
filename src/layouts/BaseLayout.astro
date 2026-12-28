@@ -12,8 +12,8 @@ export interface Props extends SeoProps {}
 
 const seoProps = Astro.props;
 const resolvedSeo = await getPageSeo(Astro.url.pathname, {
-  title: seoProps.title,
-  description: seoProps.description,
+  title: seoProps.title ?? '',
+  description: seoProps.description ?? '',
 });
 ---
 
@@ -34,7 +34,8 @@ const resolvedSeo = await getPageSeo(Astro.url.pathname, {
       title={resolvedSeo.title}
       description={resolvedSeo.description}
       ogImage={resolvedSeo.ogImageUrl ?? seoProps.ogImage}
-      noIndex={resolvedSeo.noIndex ?? seoProps.noIndex}
+      noindex={resolvedSeo.noIndex ?? seoProps.noindex}
+      nofollow={resolvedSeo.noFollow ?? seoProps.nofollow}
     />
     <slot name="head" />
   </head>

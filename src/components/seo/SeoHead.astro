@@ -7,6 +7,7 @@ export interface Props {
   canonicalPath?: string;
   ogImage?: string;
   noindex?: boolean;
+  nofollow?: boolean;
 }
 
 const {
@@ -15,6 +16,7 @@ const {
   canonicalPath = Astro.url.pathname,
   ogImage,
   noindex = false,
+  nofollow = false,
 } = Astro.props;
 
 const canonicalUrl = new URL(canonicalPath, SITE_CONFIG.siteUrl).toString();
@@ -49,7 +51,7 @@ const websiteSchema = {
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>{title}</title>
 <meta name="description" content={description} />
-<meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
+<meta name="robots" content={`${noindex ? 'noindex' : 'index'}, ${nofollow ? 'nofollow' : 'follow'}`} />
 <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 <link rel="canonical" href={canonicalUrl} />

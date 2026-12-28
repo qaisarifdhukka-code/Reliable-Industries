@@ -1,6 +1,7 @@
 ---
 import { Quote } from '@lucide/astro';
 import MobileSliderControls from '@/components/MobileSliderControls.astro';
+import { sanityClient } from '@/lib/sanity';
 
 interface TestimonialItem {
   id: string;
@@ -12,7 +13,7 @@ interface TestimonialItem {
   accentTop: 'cyan' | 'navy';
 }
 
-const testimonials: TestimonialItem[] = [
+const defaultTestimonials: TestimonialItem[] = [
   {
     id: 'review-1',
     sector: 'PETROCHEMICAL REFINERY',
@@ -44,6 +45,37 @@ const testimonials: TestimonialItem[] = [
     accentTop: 'cyan',
   },
 ];
+
+let testimonials: TestimonialItem[] = defaultTestimonials;
+if (sanityClient) {
+  try {
+    const cmsReviews = await sanityClient.fetch<
+      { _id: string; clientName: string; company?: string; location?: string; quote: string }[]
+    >(`*[_type == "testimonial"] | order(_createdAt asc){ _id, clientName, company, location, quote }`);
+    if (cmsReviews && cmsReviews.length > 0) {
+      testimonials = cmsReviews.map((r, idx) => {
+        const initials = r.clientName
+          .split(/\s+/)
+          .map((w) => w[0])
+          .join('')
+          .slice(0, 2)
+          .toUpperCase();
+        const roleParts = [r.company, r.location].filter(Boolean).join(' • ');
+        return {
+          id: r._id,
+          sector: (r.location || 'VERIFIED CLIENT').toUpperCase(),
+          quote: r.quote,
+          initials: initials || 'RI',
+          authorName: r.clientName,
+          authorRole: roleParts || 'Verified Client',
+          accentTop: idx % 2 === 0 ? 'cyan' : 'navy',
+        };
+      });
+    }
+  } catch {
+    testimonials = defaultTestimonials;
+  }
+}
 ---
 
 <section class="bg-white py-[3.5rem] min-[769px]:py-[5rem]">
