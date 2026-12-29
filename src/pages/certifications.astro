@@ -6,8 +6,9 @@ import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import { SITE_CONFIG } from '@/config/site';
+import { sanityClient } from '@/lib/sanity';
 
-const certificates = [
+const defaultCertificates = [
   {
     badge: 'QRO • EGAC • IAF',
     title: 'ISO 9001:2015 — QRO Certification (2024–2027)',
@@ -15,6 +16,7 @@ const certificates = [
       'Certificate No. 3050240618172Q. Manufacturer and supplier of mechanical shaft seals, rotary joints and related spares.',
     status: 'Valid 2024–2027',
     pdfUrl: '/certificates/iso-9001-2024-2027.pdf',
+    imageUrl: '/certificates/iso-9001-2024-2027-1.png',
     accent: 'cyan' as const,
   },
   {
@@ -24,9 +26,59 @@ const certificates = [
       'Certificate No. QAIS-Q-RI-05.18.036 (EA Code: 18). Manufacturer and supplier of mechanical shaft seals, rotary joints and related spares.',
     status: 'Valid Up to 2024',
     pdfUrl: '/certificates/iso-9001-up-to-2024.pdf',
+    imageUrl: '/certificates/iso-9001-up-to-2024-1.png',
     accent: 'navy' as const,
   },
 ];
+
+let certificates: {
+  badge: string;
+  title: string;
+  description: string;
+  status: string;
+  pdfUrl: string;
+  imageUrl?: string;
+  accent: 'cyan' | 'navy';
+}[] = defaultCertificates;
+
+if (sanityClient) {
+  try {
+    const cmsCerts = await sanityClient.fetch<
+      {
+        title: string;
+        issuer?: string;
+        certificateNumber?: string;
+        validPeriod?: string;
+        imageUrl?: string;
+        pdfUrl?: string;
+      }[]
+    >(
+      `*[_type == "certificateItem"] | order(_createdAt asc){
+        title,
+        issuer,
+        certificateNumber,
+        validPeriod,
+        "imageUrl": image.asset->url,
+        "pdfUrl": pdfFile.asset->url
+      }`
+    );
+    if (cmsCerts && cmsCerts.length > 0) {
+      certificates = cmsCerts.map((c, idx) => ({
+        badge: c.issuer || 'ISO 9001:2015',
+        title: c.title,
+        description: c.certificateNumber
+          ? `Certificate No. ${c.certificateNumber}. Manufacturer and supplier of mechanical shaft seals, rotary joints and related spares.`
+          : 'Manufacturer and supplier of mechanical shaft seals, rotary joints and related spares.',
+        status: c.validPeriod || 'Certified',
+        pdfUrl: c.pdfUrl || c.imageUrl || '#',
+        imageUrl: c.imageUrl,
+        accent: idx % 2 === 0 ? 'cyan' : 'navy',
+      }));
+    }
+  } catch {
+    certificates = defaultCertificates;
+  }
+}
 ---
 
 <BaseLayout
@@ -88,11 +140,11 @@ const certificates = [
                       rel="noopener noreferrer"
                       class="mb-[1.25rem] block aspect-[1/1.414] w-full overflow-hidden rounded-[2px] border border-[#e2e8f0] bg-[#f8fafc]"
                     >
-                      <iframe
-                        src={`${cert.pdfUrl}#toolbar=0&navpanes=0&scrollbar=0&view=FitH`}
-                        title={cert.title}
-                        class="pointer-events-none h-full w-full border-0"
+                      <img
+                        src={cert.imageUrl || cert.pdfUrl.replace('.pdf', '-1.png')}
+                        alt={cert.title}
                         loading="lazy"
+                        class="h-full w-full bg-white object-contain"
                       />
                     </a>
                   </div>
