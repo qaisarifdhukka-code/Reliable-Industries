@@ -14,13 +14,9 @@ export interface PageSeoOverride {
   schemaType?: string;
 }
 
-let cachedSeoMap: Map<string, PageSeoOverride> | null = null;
-
 async function loadAllPageSeo(): Promise<Map<string, PageSeoOverride>> {
-  if (cachedSeoMap) return cachedSeoMap;
   const map = new Map<string, PageSeoOverride>();
   if (!sanityClient) {
-    cachedSeoMap = map;
     return map;
   }
 
@@ -30,6 +26,10 @@ async function loadAllPageSeo(): Promise<Map<string, PageSeoOverride>> {
         "slug": slug.current,
         metaTitle,
         metaDescription,
+        keywords,
+        canonicalUrl,
+        ogTitle,
+        ogDescription,
         "ogImageUrl": ogImage.asset->url,
         noIndex,
         noFollow,
@@ -42,10 +42,9 @@ async function loadAllPageSeo(): Promise<Map<string, PageSeoOverride>> {
       }
     }
   } catch {
-    // Graceful fallback if Sanity is unreachable during build
+    // Graceful fallback if Sanity is unreachable
   }
 
-  cachedSeoMap = map;
   return map;
 }
 

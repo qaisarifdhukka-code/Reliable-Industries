@@ -9,13 +9,9 @@ export interface PageContentOverride {
   bodyText?: string;
 }
 
-let cachedContentMap: Map<string, PageContentOverride> | null = null;
-
 async function loadAllPageContent(): Promise<Map<string, PageContentOverride>> {
-  if (cachedContentMap) return cachedContentMap;
   const map = new Map<string, PageContentOverride>();
   if (!sanityClient) {
-    cachedContentMap = map;
     return map;
   }
 
@@ -39,7 +35,6 @@ async function loadAllPageContent(): Promise<Map<string, PageContentOverride>> {
     // Graceful fallback
   }
 
-  cachedContentMap = map;
   return map;
 }
 

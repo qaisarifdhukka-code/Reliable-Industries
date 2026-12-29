@@ -9,6 +9,6 @@ export const sanityClient: SanityClient | null = projectId
       projectId,
       dataset,
       apiVersion,
-      useCdn: true,
+      useCdn: false,
     })
   : null;
