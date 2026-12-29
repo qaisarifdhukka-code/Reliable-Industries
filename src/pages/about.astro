@@ -8,6 +8,32 @@ import Footer from '@/components/Footer.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import { SITE_CONFIG } from '@/config/site';
 import cncPlantImg from '@/assets/images/about_cnc_facility.jpg';
+import { getPageContent } from '@/lib/content';
+import { sanityClient } from '@/lib/sanity';
+
+const aboutCms = await getPageContent('/about');
+let cmsStats: { value: string; label: string }[] = [];
+if (sanityClient) {
+  try {
+    const settings = await sanityClient.fetch<{ stats?: { value: string; label: string }[] } | null>(
+      `*[_type == "siteSettings"][0]{ stats }`
+    );
+    if (Array.isArray(settings?.stats) && settings.stats.length > 0) {
+      cmsStats = settings.stats;
+    }
+  } catch {
+    cmsStats = [];
+  }
+}
+
+const statsList =
+  cmsStats.length > 0
+    ? cmsStats
+    : [
+        { value: '1987', label: 'Engineering Legacy Founded' },
+        { value: '30', label: 'Dedicated Personnel' },
+        { value: '46+', label: 'Seal Models Manufactured' },
+      ];
 ---
 
 <BaseLayout
@@ -33,52 +59,54 @@ import cncPlantImg from '@/assets/images/about_cnc_facility.jpg';
             WHO WE ARE
           </span>
           <h2 class="mb-[1.25rem] text-[1.75rem] font-bold leading-[1.2] text-[#003B6D] min-[769px]:text-[2.2rem]">
-            Precision Engineered For Extreme Industrial Demands
+            {aboutCms?.bodyHeading?.trim() || 'Precision Engineered For Extreme Industrial Demands'}
           </h2>
-          <p class="mb-[1rem] text-[1rem] leading-[1.7] text-[#334155]">
-            With roots dating back to <strong class="text-[#003B6D]">1987</strong> as Reliable Engineering Works before transitioning to <strong class="text-[#003B6D]">Reliable Industries</strong> in <strong class="text-[#003B6D]">2005</strong>, we have grown into an internationally recognized designer and manufacturer of mechanical seals, standard cartridge systems, rotary joints, and auxiliary seal support systems.
-          </p>
-          <p class="mb-[1.75rem] text-[1rem] leading-[1.7] text-[#334155]">
-            Operating across <strong class="text-[#003B6D]">6,400 sq. ft.</strong> (2,900 + 3,500 sq. ft.) in Mumbai, our facility incorporates multi-axis CNC turning centers, precision lapping rigs, flatness testing benches, and grinding equipment built for ISO 9001:2015, API 682, ATEX, and FDA standards.
-          </p>
+          {aboutCms?.bodyText?.trim() ? (
+            <div class="mb-[1.75rem] whitespace-pre-line text-[1rem] leading-[1.7] text-[#334155]">
+              {aboutCms.bodyText}
+            </div>
+          ) : (
+            <>
+              <p class="mb-[1rem] text-[1rem] leading-[1.7] text-[#334155]">
+                With roots dating back to <strong class="text-[#003B6D]">1987</strong> as Reliable Engineering Works before transitioning to <strong class="text-[#003B6D]">Reliable Industries</strong> in <strong class="text-[#003B6D]">2005</strong>, we have grown into an internationally recognized designer and manufacturer of mechanical seals, standard cartridge systems, rotary joints, and auxiliary seal support systems.
+              </p>
+              <p class="mb-[1.75rem] text-[1rem] leading-[1.7] text-[#334155]">
+                Operating across <strong class="text-[#003B6D]">6,400 sq. ft.</strong> (2,900 + 3,500 sq. ft.) in Mumbai, our facility incorporates multi-axis CNC turning centers, precision lapping rigs, flatness testing benches, and grinding equipment built for ISO 9001:2015, API 682, ATEX, and FDA standards.
+              </p>
+            </>
+          )}
 
           <div class="grid grid-cols-3 gap-[1rem] border-t border-[#e2e8f0] pt-[1.5rem]">
-            <div>
-              <div class="text-[1.75rem] font-extrabold text-[#009FE3] min-[577px]:text-[2.1rem]">
-                1987
+            {statsList.map((stat) => (
+              <div>
+                <div class="text-[1.75rem] font-extrabold text-[#009FE3] min-[577px]:text-[2.1rem]">
+                  {stat.value}
+                </div>
+                <div class="text-[0.82rem] font-semibold text-[#64748b]">
+                  {stat.label}
+                </div>
               </div>
-              <div class="text-[0.82rem] font-semibold text-[#64748b]">
-                Engineering Legacy Founded
-              </div>
-            </div>
-            <div>
-              <div class="text-[1.75rem] font-extrabold text-[#009FE3] min-[577px]:text-[2.1rem]">
-                30
-              </div>
-              <div class="text-[0.82rem] font-semibold text-[#64748b]">
-                Dedicated Personnel
-              </div>
-            </div>
-            <div>
-              <div class="text-[1.75rem] font-extrabold text-[#009FE3] min-[577px]:text-[2.1rem]">
-                46+
-              </div>
-              <div class="text-[0.82rem] font-semibold text-[#64748b]">
-                Seal Models Manufactured
-              </div>
-            </div>
+            ))}
           </div>
         </div>
 
         <div class="overflow-hidden rounded-[2px] border border-[#e2e8f0] shadow-[0_8px_28px_rgba(0,43,73,0.1)]">
-          <Image
-            src={cncPlantImg}
+          {aboutCms?.heroImageUrl ? (
+            <img
+              src={aboutCms.heroImageUrl}
+              alt="Reliable Industries CNC machining and mechanical seal manufacturing facility"
+              class="h-full w-full object-cover"
+            />
+          ) : (
+            <Image
+              src={cncPlantImg}
             alt="Reliable Industries CNC Manufacturing Plant"
             width={800}
             format="webp"
             quality={85}
             class="h-auto w-full object-cover"
           />
+          )}
         </div>
       </div>
     </section>
