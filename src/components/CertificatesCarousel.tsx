@@ -15,6 +15,7 @@ export interface CertificateCardData {
   signatoryRole: string;
   accentType: 'navy' | 'cyan';
   pdfUrl?: string;
+  imageUrl?: string;
 }
 
 interface CertificatesCarouselProps {
@@ -115,9 +116,9 @@ export default function CertificatesCarousel({
                 isCyan ? 'border-t-4 border-t-[#009FE3]' : 'border-t-4 border-t-[#003B6D]'
               } ${!isActive ? 'cursor-pointer' : ''} ${getCardStyleClass(offset)}`}
             >
-              {cert.pdfUrl ? (
+              {cert.pdfUrl || cert.imageUrl ? (
                 <a
-                  href={cert.pdfUrl}
+                  href={cert.pdfUrl || cert.imageUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={(e) => {
@@ -129,7 +130,7 @@ export default function CertificatesCarousel({
                   title={`Open ${cert.title}`}
                 >
                   <img
-                    src={cert.pdfUrl.replace('.pdf', '-1.png')}
+                    src={cert.imageUrl || cert.pdfUrl!.replace('.pdf', '-1.png')}
                     alt={cert.title}
                     loading="lazy"
                     className="h-full w-full bg-white object-contain"

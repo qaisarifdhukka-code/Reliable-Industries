@@ -3,8 +3,9 @@ import { SITE_CONFIG } from '@/config/site';
 import CertificatesCarousel, {
   type CertificateCardData,
 } from '@/components/CertificatesCarousel';
+import { sanityClient } from '@/lib/sanity';
 
-const certificateItems: { label: string; href: string }[] = [
+const defaultCertificateItems: { label: string; href: string }[] = [
   {
     label: 'ISO 9001:2015 — QRO Certification (2024–2027)',
     href: '/certificates/iso-9001-2024-2027.pdf',
@@ -15,7 +16,7 @@ const certificateItems: { label: string; href: string }[] = [
   },
 ];
 
-const certificateCards: CertificateCardData[] = [
+const defaultCertificateCards: CertificateCardData[] = [
   {
     id: 'cert-iso-9001-qro',
     category: 'QRO • EGAC • IAF',
@@ -49,6 +50,60 @@ const certificateCards: CertificateCardData[] = [
     pdfUrl: '/certificates/iso-9001-up-to-2024.pdf',
   },
 ];
+
+let certificateItems = defaultCertificateItems;
+let certificateCards = defaultCertificateCards;
+
+if (sanityClient) {
+  try {
+    const cmsCerts = await sanityClient.fetch<
+      {
+        _id: string;
+        title: string;
+        issuer?: string;
+        certificateNumber?: string;
+        validPeriod?: string;
+        imageUrl?: string;
+        pdfUrl?: string;
+      }[]
+    >(
+      `*[_type == "certificateItem"] | order(_createdAt asc){
+        _id,
+        title,
+        issuer,
+        certificateNumber,
+        validPeriod,
+        "imageUrl": image.asset->url,
+        "pdfUrl": pdfFile.asset->url
+      }`
+    );
+    if (cmsCerts && cmsCerts.length > 0) {
+      certificateItems = cmsCerts.map((c) => ({
+        label: c.title,
+        href: c.pdfUrl || c.imageUrl || '/certifications',
+      }));
+      certificateCards = cmsCerts.map((c, idx) => ({
+        id: c._id,
+        category: c.issuer || 'ISO 9001:2015',
+        title: c.title,
+        regNumber: c.certificateNumber ? `Certificate No. ${c.certificateNumber}` : '',
+        organizationLabel: 'This certifies that',
+        organization: SITE_CONFIG.brandName,
+        standardCode: c.validPeriod || 'ISO 9001:2015',
+        description: '',
+        sealLabel: 'CERTIFIED',
+        signatoryName: c.issuer || SITE_CONFIG.brandName,
+        signatoryRole: 'Certification',
+        accentType: idx % 2 === 0 ? 'cyan' : 'navy',
+        pdfUrl: c.pdfUrl,
+        imageUrl: c.imageUrl,
+      }));
+    }
+  } catch {
+    certificateItems = defaultCertificateItems;
+    certificateCards = defaultCertificateCards;
+  }
+}
 ---
 
 <section class="bg-white py-[3.5rem] min-[769px]:py-[5rem]">
