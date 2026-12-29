@@ -2,9 +2,10 @@
 import { Mail, MapPin, Phone } from '@lucide/astro';
 import { SITE_CONFIG } from '@/config/site';
 import { getPageContent } from '@/lib/content';
+import { renderPortableText } from '@/lib/portableText';
 
 const pageContent = await getPageContent(Astro.url.pathname);
-const longSeoContent = pageContent?.longSeoContent?.trim();
+const longSeoHtml = renderPortableText(pageContent?.longSeoContent);
 
 interface FooterLink {
   label: string;
@@ -43,12 +44,13 @@ const legalLinks: FooterLink[] = [
 ];
 ---
 
-{longSeoContent && (
+{longSeoHtml && (
   <section class="border-t border-[#e2e8f0] bg-[#F4F6F8] py-[2.5rem]">
     <div class="site-container">
-      <div class="whitespace-pre-line text-[0.92rem] leading-[1.75] text-[#334155]">
-        {longSeoContent}
-      </div>
+      <div
+        class="seo-rich-content text-[0.92rem] leading-[1.75] text-[#334155] [&_h1]:mb-3 [&_h1]:mt-5 [&_h1]:text-[1.6rem] [&_h1]:font-bold [&_h1]:text-[#082442] [&_h2]:mb-2.5 [&_h2]:mt-5 [&_h2]:text-[1.35rem] [&_h2]:font-bold [&_h2]:text-[#082442] [&_h3]:mb-2 [&_h3]:mt-4 [&_h3]:text-[1.12rem] [&_h3]:font-semibold [&_h3]:text-[#082442] [&_h4]:mb-1.5 [&_h4]:mt-3 [&_h4]:text-[1rem] [&_h4]:font-semibold [&_h4]:text-[#082442] [&_p]:mb-3 [&_ul]:mb-3 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:mb-3 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:mb-1"
+        set:html={longSeoHtml}
+      />
     </div>
   </section>
 )}

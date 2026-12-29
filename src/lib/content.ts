@@ -7,7 +7,7 @@ export interface PageContentOverride {
   heroImageUrl?: string;
   bodyHeading?: string;
   bodyText?: string;
-  longSeoContent?: string;
+  longSeoContent?: unknown;
 }
 
 async function loadAllPageContent(): Promise<Map<string, PageContentOverride>> {
