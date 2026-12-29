@@ -7,6 +7,7 @@ export interface PageContentOverride {
   heroImageUrl?: string;
   bodyHeading?: string;
   bodyText?: string;
+  longSeoContent?: string;
 }
 
 async function loadAllPageContent(): Promise<Map<string, PageContentOverride>> {
@@ -23,7 +24,8 @@ async function loadAllPageContent(): Promise<Map<string, PageContentOverride>> {
         heroSubtitle,
         "heroImageUrl": heroImage.asset->url,
         bodyHeading,
-        bodyText
+        bodyText,
+        longSeoContent
       }`
     );
     for (const row of rows ?? []) {

@@ -1,6 +1,10 @@
 ---
 import { Mail, MapPin, Phone } from '@lucide/astro';
 import { SITE_CONFIG } from '@/config/site';
+import { getPageContent } from '@/lib/content';
+
+const pageContent = await getPageContent(Astro.url.pathname);
+const longSeoContent = pageContent?.longSeoContent?.trim();
 
 interface FooterLink {
   label: string;
@@ -38,6 +42,16 @@ const legalLinks: FooterLink[] = [
   { label: 'Disclaimer', href: '/disclaimer' },
 ];
 ---
+
+{longSeoContent && (
+  <section class="border-t border-[#e2e8f0] bg-[#F4F6F8] py-[2.5rem]">
+    <div class="site-container">
+      <div class="whitespace-pre-line text-[0.92rem] leading-[1.75] text-[#334155]">
+        {longSeoContent}
+      </div>
+    </div>
+  </section>
+)}
 
 <footer class="bg-[#003B6D] pt-[3.5rem] text-white min-[769px]:pt-[5rem]">
   <div class="site-container mb-[3rem] grid grid-cols-1 gap-[2rem] min-[769px]:mb-[3rem] min-[769px]:grid-cols-2 min-[769px]:gap-[2.5rem] min-[1025px]:mb-[4rem] min-[1025px]:grid-cols-[2fr_1fr_1fr_1.5fr] min-[1025px]:gap-[3rem]">
